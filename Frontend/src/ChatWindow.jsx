@@ -4,7 +4,7 @@ import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect, useCallback } from "react";
 import {ScaleLoader} from "react-spinners";
 
-const API_BASE = "http://localhost:8080/api";
+const API_BASE = "https://chatgpt-backend-fxn3.onrender.com/api";
 
 function ChatWindow() {
     const {prompt, setPrompt, reply, setReply, currThreadId, setPrevChats, setNewChat} = useContext(MyContext);
