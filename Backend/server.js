@@ -14,7 +14,10 @@ import authMiddleware from "./middleware/auth.js";
 const app = express();
 const PORT = 8080;
 
-const allowedOrigins = ["http://localhost:5173", "https://chatgpt-frontend-bjrv.onrender.com"];
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://chatgpt-frontend-bjrv.onrender.com"
+];
 
 app.use(express.json());
 app.use(cors({
