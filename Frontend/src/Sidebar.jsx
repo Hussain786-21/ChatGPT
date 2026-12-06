@@ -1,26 +1,38 @@
 import "./Sidebar.css";
-import blacklogo from "./assets/blacklogo.png";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useCallback } from "react";
 import { MyContext } from "./MyContext.jsx";
 import {v1 as uuidv1} from "uuid";
 
-const API_BASE = "https://chatgpt-backend-fxn3.onrender.com/api";
+const API_BASE = import.meta.env.VITE_API_BASE;
 
-function Sidebar() {
+const ALLOWED_ORIGINS = [
+    "http://localhost:8080",
+    "https://chatgpt-backend-fxn3.onrender.com"
+];
+
+const safeApiUrl = (path) => {
+    const base = new URL(API_BASE);
+    if (!ALLOWED_ORIGINS.includes(base.origin)) throw new Error("Untrusted API origin");
+    return `${API_BASE}${path}`;
+};
+
+function Sidebar({ isOpen, onClose, user, onLogout }) {
     const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
 
-    const getAllThreads = async () => {
+    const getAllThreads = useCallback(async () => {
         try {
-            const response = await fetch(`${API_BASE}/thread`);
+            const token = localStorage.getItem("token");
+            const response = await fetch(safeApiUrl("/thread"), {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
             const res = await response.json();
             if (!Array.isArray(res)) return;
             const filteredData = res.map(thread => ({threadId: thread.threadId, title: thread.title}));
-            //console.log(filteredData);
             setAllThreads(filteredData);
         } catch(err) {
-            console.log(err);
+            console.error("Failed to fetch threads:", err.message);
         }
-    };
+    }, [setAllThreads]);
 
     useEffect(() => {
         getAllThreads();
@@ -37,66 +49,87 @@ function Sidebar() {
 
     const changeThread = async (newThreadId) => {
         setCurrThreadId(newThreadId);
-
+        onClose();
         try {
-            const response = await fetch(`${API_BASE}/thread/${newThreadId}`);
+            const token = localStorage.getItem("token");
+            const response = await fetch(safeApiUrl(`/thread/${newThreadId}`), {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
             const res = await response.json();
-            console.log(res);
             setPrevChats(res);
             setNewChat(false);
             setReply(null);
         } catch(err) {
-            console.log(err);
+            console.error("Failed to load thread:", err.message);
         }
     }   
 
     const deleteThread = async (threadId) => {
         try {
-            const response = await fetch(`${API_BASE}/thread/${threadId}`, {method: "DELETE"});
-            const res = await response.json();
-            console.log(res);
-
-            //updated threads re-render
+            const token = localStorage.getItem("token");
+            const response = await fetch(safeApiUrl(`/thread/${threadId}`), {
+                method: "DELETE",
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            await response.json();
             setAllThreads(prev => prev.filter(thread => thread.threadId !== threadId));
-
-            if(threadId === currThreadId) {
-                createNewChat();
-            }
-
+            if(threadId === currThreadId) createNewChat();
         } catch(err) {
-            console.log(err);
+            console.error("Failed to delete thread:", err.message);
         }
     }
 
     return (
-        <section className="sidebar">
-            <button onClick={createNewChat}>
-                <img src={blacklogo} alt="gpt logo" className="logo"></img>
-                <span><i className="fa-solid fa-pen-to-square"></i></span>
-            </button>
+        <section className={`sidebar${isOpen ? " open" : ""}`}>
+            <div className="sidebar-header">
+                <button onClick={createNewChat}>
+                    <span className="btn-icon"><i className="fa-solid fa-comment-dots"></i></span>
+                    <span className="new-chat-label">New Chat</span>
+                    <span className="btn-icon"><i className="fa-solid fa-pen-to-square"></i></span>
+                </button>
+            </div>
 
+            <div className="history-section">
+                <p className="history-label">Recent</p>
+                <ul className="history">
+                    {
+                        allThreads?.map((thread, idx) => (
+                            <li key={idx}
+                                onClick={() => changeThread(thread.threadId)}
+                                className={thread.threadId === currThreadId ? "highlighted" : ""}
+                            >
+                                {thread.title}
+                                <i className="fa-solid fa-trash"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        deleteThread(thread.threadId);
+                                    }}
+                                ></i>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
 
-            <ul className="history">
-                {
-                    allThreads?.map((thread, idx) => (
-                        <li key={idx} 
-                            onClick={(e) => changeThread(thread.threadId)}
-                            className={thread.threadId === currThreadId ? "highlighted": " "}
-                        >
-                            {thread.title}
-                            <i className="fa-solid fa-trash"
-                                onClick={(e) => {
-                                    e.stopPropagation(); //stop event bubbling
-                                    deleteThread(thread.threadId);
-                                }}
-                            ></i>
-                        </li>
-                    ))
-                }
-            </ul>
- 
-            <div className="sign">
-                <p>ChatBot &hearts;</p>
+            <div className="sidebar-footer">
+                <div className="sidebar-new-chat" onClick={createNewChat}>
+                    <div className="footer-icon-wrap">
+                        <i className="fa-solid fa-plus"></i>
+                    </div>
+                    <span className="footer-action-label">New Chat</span>
+                </div>
+                <div className="sidebar-user-profile">
+                    <div className="user-avatar">
+                        {user?.name?.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="user-info">
+                        <p className="user-name">{user?.name}</p>
+                        <p className="user-email">{user?.email}</p>
+                    </div>
+                    <div className="logout-btn" onClick={onLogout} title="Log out">
+                        <i className="fa-solid fa-arrow-right-from-bracket"></i>
+                    </div>
+                </div>
             </div>
         </section>
     )

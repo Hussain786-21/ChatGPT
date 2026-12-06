@@ -2,7 +2,13 @@ import express from "express";
 import "dotenv/config";
 import cors from "cors";
 import mongoose from "mongoose";
+import session from "express-session";
+import passport from "./config/passport.js";
 import chatRoutes from "./routes/chat.js";
+import authRoutes from "./routes/auth.js";
+import uploadRoutes from "./routes/upload.js";
+import voiceRoutes from "./routes/voice.js";
+import authMiddleware from "./middleware/auth.js";
 
 const app = express();
 const PORT = 8080;
@@ -19,8 +25,18 @@ app.use(cors({
         }
     }
 }));
+app.use(session({
+    secret: process.env.JWT_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
+app.use(passport.initialize());
+app.use(passport.session());
 
-app.use("/api", chatRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api", authMiddleware, chatRoutes);
+app.use("/api", authMiddleware, uploadRoutes);
+app.use("/api/voice", authMiddleware, voiceRoutes);
 
 app.listen(PORT, () => {
     console.log(`server running on ${PORT}`);

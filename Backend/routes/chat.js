@@ -39,7 +39,7 @@ router.get("/thread/:threadId", async(req, res) => {
         const thread = await Thread.findOne({threadId});
 
         if(!thread) {
-            res.status(404).json({error: "Thread not found"});
+            return res.status(404).json({error: "Thread not found"});
         }
 
         res.json(thread.messages);
@@ -56,7 +56,7 @@ router.delete("/thread/:threadId", async (req, res) => {
         const deletedThread = await Thread.findOneAndDelete({threadId});
 
         if(!deletedThread) {
-            res.status(404).json({error: "Thread not found"});
+            return res.status(404).json({error: "Thread not found"});
         }
 
         res.status(200).json({success : "Thread deleted successfully"});
@@ -68,27 +68,35 @@ router.delete("/thread/:threadId", async (req, res) => {
 });
 
 router.post("/chat", async(req, res) => {
-    const {threadId, message} = req.body;
+    const {threadId, message, images, documents} = req.body;
 
     if(!threadId || !message) {
-        res.status(400).json({error: "missing required fields"});
+        return res.status(400).json({error: "missing required fields"});
     }
 
     try {
         let thread = await Thread.findOne({threadId});
 
+        // Build user message — store only text in DB, pass images/docs to AI
+        const userMessage = { role: "user", content: message };
+
         if(!thread) {
-            //create a new thread in Db
             thread = new Thread({
                 threadId,
-                title: message,
-                messages: [{role: "user", content: message}]
+                title: message.slice(0, 60),
+                messages: [userMessage]
             });
         } else {
-            thread.messages.push({role: "user", content: message});
+            thread.messages.push(userMessage);
         }
 
-        const assistantReply = await getOpenAIAPIResponse(message);
+        // Build messages for OpenAI with images and documents attached to last user msg
+        const messagesForAI = [
+            ...thread.messages.slice(0, -1),
+            { role: "user", content: message, images: images || [], documents: documents || [] }
+        ];
+
+        const assistantReply = await getOpenAIAPIResponse(messagesForAI);
 
         if (!assistantReply) {
             return res.status(502).json({error: "Failed to get response from OpenAI"});

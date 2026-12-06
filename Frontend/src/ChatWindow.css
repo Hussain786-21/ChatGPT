@@ -1,49 +1,107 @@
 .chatWindow {
-    background-color: #212121;
+    background-color: var(--bg-main);
     height: 100vh;
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
-    text-align: center;
+    overflow: hidden;
 }
 
-/* navbar */
-
+/* ── Navbar ── */
 .navbar {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--bg-navbar);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-navbar);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    flex-shrink: 0;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 1.5rem;
+    padding: 0.85rem 0;
+}
+
+.navbar-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--brown);
+    letter-spacing: 0.01em;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .navbar span {
-    margin: 1rem 2rem;
+    margin: 0 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--brown);
+    display: inline-block;
+    font-family: var(--font-display);
+    padding: 0.85rem 0;
 }
 
-.userIconDiv {
-    margin: 1rem 2rem;
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin: 0.5rem;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition);
 }
+
+.hamburger i { color: var(--text-secondary); font-size: 1rem; }
+.hamburger:hover { background-color: var(--bg-hover); }
+
+.userIconDiv { margin: 0 1.5rem; }
 
 .userIcon {
-    background-color: #339cff;
-    height: 25px;
-    width: 25px;
-    border-radius: 50%;
+    background-color: var(--brown);
+    height: 30px;
+    width: 30px;
+    border-radius: var(--radius-pill);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    font-size: 12px;
+    transition: opacity var(--transition), transform var(--transition);
+    flex-shrink: 0;
 }
 
-/* chat input */
+.userIcon:hover { opacity: 0.82; transform: scale(1.04); }
+
+.userIcon i,
+.userIcon * {
+    color: var(--text-on-brown) !important;
+    -webkit-text-fill-color: var(--text-on-brown) !important;
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* ── Chat Input ── */
 .chatInput {
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    padding: 0.75rem 1.25rem 1rem;
+    background: linear-gradient(to top, var(--bg-main) 80%, transparent);
+    flex-shrink: 0;
 }
 
 .inputBox {
@@ -51,75 +109,286 @@
     position: relative;
     max-width: 700px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    background-color: var(--bg-input);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.inputBox:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(197, 166, 106, 0.15);
 }
 
 input {
     width: 100%;
     border: none;
-    background-color: rgba(255, 255, 255, 0.05);
-    padding: 20px;
-    font-size: 0.8rem;
-    border-radius: 14px;
-    box-shadow: rgba(0, 0, 0, 0.05) 0 54px 55px,
-                rgba(0, 0, 0, 0.05) 0 -12px 30px,
-                rgba(0, 0, 0, 0.05) 0 4px 6px,
-                rgba(0, 0, 0, 0.05) 0 12px 3px,
-                rgba(0, 0, 0, 0.05) 0 -3px 5px;
+    background-color: transparent;
+    padding: 15px 90px 15px 20px;
+    font-size: 0.925rem;
+    font-weight: 400;
+    border-radius: var(--radius-xl);
+    color: var(--text-primary);
+    outline: none;
+    line-height: 1.5;
+    font-family: var(--font-body);
 }
 
-input:focus {
-    outline: none;
+input::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
 }
+
+input:focus { outline: none; }
 
 #submit {
     cursor: pointer;
-    height: 35px;
-    width: 35px;
-    font-size: 20px;
+    height: 32px;
+    width: 32px;
+    font-size: 13px;
     position: absolute;
-    right: 15px;
+    right: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: var(--brown);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--transition), transform var(--transition);
+    flex-shrink: 0;
 }
 
-#submit i:hover {
-    color: #fff;
-}
+#submit:hover { background-color: var(--brown-hover); transform: scale(1.06); }
+#submit:active { transform: scale(0.95); }
+#submit i { color: var(--text-on-brown); font-size: 12px; }
 
 .info {
-    font-size: 0.8rem;
-    padding: 0.5rem;
-    color: #b4b4b4;
+    font-size: 0.68rem;
+    padding: 0.35rem;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: 0.01em;
+    margin-top: 2px;
 }
 
-/* dropdown css */
+/* ── Loading indicator ── */
+.loading-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 0.5rem 0;
+}
 
+.loading-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--taupe);
+    animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+    0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+    40%           { opacity: 1;   transform: scale(1); }
+}
+
+/* ── Dropdown ── */
 .dropDown {
     position: absolute;
-    top: 4rem;
-    right: 4rem;
-    width: 150px;
-
-    background-color: #323232;
-    padding: 0.3rem 0.5rem;
-    border-radius: 6px;
+    top: 3.8rem;
+    right: 1.25rem;
+    width: 200px;
+    background-color: var(--bg-dropdown);
+    border: 1px solid var(--border);
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
     text-align: left;
     z-index: 1000;
-    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
+    animation: dropdownIn 0.14s ease;
+}
+
+@keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .dropDownItem {
-    font-size: 0.9rem;
-    margin: 0.3rem 0rem;
-    padding: 0.5rem 0.2rem;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.75rem;
     cursor: pointer;
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: background-color var(--transition);
+    font-weight: 400;
 }
 
+.dropDownItem i {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    width: 14px;
+}
 
-.dropDownItem:hover {
-    background-color: rgba(180, 180, 180, 0.1);
-    border-radius: 6px;
+.dropDownItem:hover { background-color: var(--bg-hover); }
+
+.dropDownItem:first-child {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    cursor: default;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 0.2rem;
+    border-radius: 0;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.dropDownItem:first-child:hover { background-color: transparent; }
+
+.dropDownItem:last-child:hover {
+    background-color: rgba(192, 57, 43, 0.06);
+    color: var(--error);
+}
+
+.dropDownItem:last-child:hover i { color: var(--error); }
+
+/* ── Input Row (plus + inputBox) ── */
+.inputRow {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* Plus / attach button */
+.attach-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.attach-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--beige);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    flex-shrink: 0;
+}
+
+.attach-btn i {
+    font-size: 14px;
+    color: var(--brown) !important;
+}
+
+.attach-btn:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--gold);
+    transform: scale(1.05);
+}
+
+/* Voice button inside inputBox */
+.voice-btn {
+    position: absolute;
+    right: 50px;
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition);
+    flex-shrink: 0;
+}
+
+.voice-btn i {
+    font-size: 13px;
+    color: var(--taupe) !important;
+    transition: color var(--transition);
+}
+
+.voice-btn:hover { background-color: var(--bg-hover); }
+.voice-btn:hover i { color: var(--brown) !important; }
+
+/* Upload error */
+.upload-error {
+    font-size: 0.78rem;
+    color: var(--error);
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+/* Message attachments in chat */
+.userBubble {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: 540px;
+    margin-left: 4rem;
+}
+
+.msg-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.msg-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.msg-doc-card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--beige);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+}
+
+.msg-doc-icon i { font-size: 13px; color: var(--brown) !important; }
+
+.msg-doc-name {
+    font-size: 12px;
+    color: var(--text-primary);
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+
+    .navbar span { margin-left: 0.5rem; }
+
+    .chatInput { padding: 0.6rem 0.75rem 0.85rem; }
+
+    input { font-size: 0.95rem; padding: 14px 50px 14px 16px; }
+
+    .dropDown { top: 3.5rem; right: 0.75rem; width: 185px; }
+
+    .info { font-size: 0.63rem; padding: 0.25rem 0.75rem; }
 }

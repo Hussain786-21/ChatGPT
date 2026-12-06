@@ -1,0 +1,129 @@
+.attach-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px 4px;
+    max-width: 700px;
+    width: 100%;
+}
+
+/* Image thumbnail */
+.preview-image-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.preview-image {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: block;
+}
+
+/* Document card */
+.preview-doc-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    max-width: 200px;
+    position: relative;
+}
+
+.preview-doc-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-xs);
+    background-color: var(--beige);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.preview-doc-icon i {
+    font-size: 13px;
+    color: var(--brown) !important;
+}
+
+.preview-doc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.preview-doc-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview-doc-size {
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+
+/* Remove button */
+.preview-remove {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--charcoal);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 1;
+    transition: background-color var(--transition);
+}
+
+.preview-remove i {
+    font-size: 9px;
+    color: var(--ivory) !important;
+    line-height: 1;
+}
+
+.preview-remove:hover {
+    background-color: var(--error);
+}
+
+.preview-doc-card .preview-remove {
+    position: static;
+    margin-left: auto;
+    flex-shrink: 0;
+    background-color: transparent;
+    width: 20px;
+    height: 20px;
+}
+
+.preview-doc-card .preview-remove i {
+    color: var(--text-muted) !important;
+    font-size: 10px;
+}
+
+.preview-doc-card .preview-remove:hover {
+    background-color: rgba(192, 57, 43, 0.1);
+}
+
+.preview-doc-card .preview-remove:hover i {
+    color: var(--error) !important;
+}

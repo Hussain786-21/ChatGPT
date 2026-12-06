@@ -1,87 +1,333 @@
 .sidebar {
-    background-color: #171717;
-    color: #b4b4b4;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-light);
     height: 100vh;
-    width: 320px;
+    width: 260px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    flex-shrink: 0;
+    overflow: hidden;
 }
 
+/* ── New Chat Button ── */
+.sidebar-header {
+    padding: 18px 14px 10px;
+    border-bottom: 1px solid var(--border-light);
+}
 
-button {
+.sidebar button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 10px;
-    padding: 10px;
-    border-radius: 5px;
-    background-color: transparent;
-    border: solid 0.5px rgba(255, 255, 255, 0.5);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background-color: var(--brown);
+    border: none;
     cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+    width: 100%;
+    gap: 10px;
+}
+
+.sidebar button:hover {
+    background-color: var(--brown-hover);
+    transform: translateY(-1px);
+}
+
+.sidebar button:active {
+    transform: translateY(0);
+}
+
+/* Force all children inside the button to be ivory colored */
+.sidebar button *,
+.sidebar button span,
+.sidebar button i,
+.sidebar button .new-chat-label {
+    color: var(--text-on-brown) !important;
+    -webkit-text-fill-color: var(--text-on-brown) !important;
 }
 
 .logo {
-    height: 25px;
-    width: 25px;
-    background-color: #fff;
-    border-radius: 50%;
+    height: 22px;
+    width: 22px;
+    border-radius: var(--radius-pill);
     object-fit: cover;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
 }
 
-button span {
-    font-size: 20px;
+.sidebar button span {
+    font-size: 14px;
+    color: var(--text-on-brown);
+    font-weight: 500;
+    letter-spacing: 0.01em;
 }
 
-button:hover {
-    background-color: rgba(180, 180, 180, 0.05);
+.new-chat-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-on-brown) !important;
+    letter-spacing: 0.01em;
+    flex: 1;
+    text-align: left;
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+.btn-icon i {
+    font-size: 14px;
+    color: var(--text-on-brown) !important;
+}
+
+/* ── History Section ── */
+.history-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 12px 0 0;
+}
+
+.history-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 16px;
+    margin-bottom: 6px;
 }
 
 .history {
-    margin: 10px;
-    padding: 10px;
-    height: 100%;
+    flex: 1;
+    margin: 0 8px;
+    padding: 2px 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.history:hover {
+    scrollbar-color: var(--border) transparent;
+}
+
+.history::-webkit-scrollbar { width: 3px; }
+.history::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 3px;
+}
+.history:hover::-webkit-scrollbar-thumb {
+    background-color: var(--border);
 }
 
 .history li {
     list-style-type: none;
     cursor: pointer;
-    padding: 2px 5px;
-    margin-bottom: 0.3rem;
-    font-size: 14px;
-    border: solid 10px transparent;
+    padding: 8px 12px;
+    margin-bottom: 1px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color var(--transition), color var(--transition);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
 }
 
 .history li:hover {
-    background-color: rgba(180, 180, 180, 0.05);
-    border-radius: 10px;
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
 }
 
-.sign {
-    padding: 10px;
-    margin: 10px;
-    font-size: 14px;
-    text-align: center;
-    border-top: solid 0.25px rgba(255, 255, 255, 0.5);
+/* ── Footer ── */
+.sidebar-footer {
+    border-top: 1px solid var(--border-light);
+    padding: 10px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
+/* New Chat shortcut row */
+.sidebar-new-chat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.sidebar-new-chat:hover {
+    background-color: var(--bg-hover);
+}
+
+.footer-icon-wrap {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-xs);
+    background-color: var(--beige);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.footer-icon-wrap i {
+    font-size: 11px;
+    color: var(--brown) !important;
+}
+
+.footer-action-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* User profile row */
+.sidebar-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--beige);
+    border: 1px solid var(--border-light);
+    cursor: default;
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    background-color: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-on-brown) !important;
+    flex-shrink: 0;
+    letter-spacing: 0;
+}
+
+.user-info {
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.user-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-email {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.logout-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--transition);
+}
+
+.logout-btn i {
+    font-size: 12px;
+    color: var(--text-muted) !important;
+    transition: color var(--transition);
+}
+
+.logout-btn:hover {
+    background-color: rgba(192, 57, 43, 0.08);
+}
+
+.logout-btn:hover i {
+    color: var(--error) !important;
+}
+
+/* ── Trash Icon ── */
 .fa-trash {
     opacity: 0;
     position: absolute;
-    right: 0;
+    right: 8px;
+    padding: 4px 6px;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    transition: opacity var(--transition), color var(--transition);
+    border-radius: var(--radius-xs);
+    flex-shrink: 0;
 }
 
 .history li:hover .fa-trash {
     opacity: 1;
-    color: #fff;
 }
 
 .fa-trash:hover {
-    color: #f87171 !important;
+    color: var(--error) !important;
+    background-color: rgba(192, 57, 43, 0.08);
 }
 
+/* ── Active Thread ── */
 .highlighted {
-    background-color: rgba(180, 180, 180, 0.05);
-    border-radius: 10px;
+    background-color: var(--bg-active);
+    color: var(--brown) !important;
+    font-weight: 500;
+    border-left: 2px solid var(--gold);
+    padding-left: 10px;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        z-index: 100;
+        height: 100dvh;
+        transition: left var(--transition-slow);
+        box-shadow: var(--shadow-md);
+    }
+
+    .sidebar.open { left: 0; }
+
+    .fa-trash {
+        opacity: 1;
+        color: var(--text-muted);
+    }
+
+    .history li {
+        padding: 11px 12px;
+        font-size: 13.5px;
+    }
 }

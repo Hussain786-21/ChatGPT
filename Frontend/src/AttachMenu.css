@@ -1,0 +1,70 @@
+.attach-menu {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 240px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.4rem;
+    box-shadow: var(--shadow-md);
+    z-index: 200;
+    animation: attachIn 0.14s ease;
+}
+
+@keyframes attachIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.attach-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition);
+    text-align: left;
+}
+
+.attach-item:hover {
+    background-color: var(--bg-hover);
+}
+
+.attach-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-xs);
+    background-color: var(--beige);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.attach-item-icon i {
+    font-size: 13px;
+    color: var(--brown) !important;
+}
+
+.attach-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.attach-item-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.attach-item-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
