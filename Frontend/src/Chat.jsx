@@ -71,34 +71,25 @@ function Chat() {
             )}
 
             <div className="chats">
-                {prevChats?.slice(0, -1).map((chat, idx) => (
-                    <div className={chat.role === "user" ? "userDiv" : "gptDiv"} key={idx}>
-                        {chat.role === "user" ? (
-                            <div className="userBubble">
-                                <MessageAttachments images={chat.images} documents={chat.documents} />
-                                {chat.content && <p className="userMessage">{chat.content}</p>}
-                            </div>
-                        ) : (
-                            <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{chat.content}</ReactMarkdown>
-                        )}
-                    </div>
-                ))}
+                {prevChats?.map((chat, idx) => {
+                    const isLast = idx === prevChats.length - 1;
+                    const isTyping = isLast && chat.role === "assistant" && latestReply !== null;
 
-                {prevChats.length > 0 && (
-                    <>
-                        {latestReply === null ? (
-                            <div className="gptDiv" key="non-typing">
+                    return (
+                        <div className={chat.role === "user" ? "userDiv" : "gptDiv"} key={idx}>
+                            {chat.role === "user" ? (
+                                <div className="userBubble">
+                                    <MessageAttachments images={chat.images} documents={chat.documents} />
+                                    {chat.content && <p className="userMessage">{chat.content}</p>}
+                                </div>
+                            ) : (
                                 <ReactMarkdown rehypePlugins={[rehypeHighlight]}>
-                                    {prevChats[prevChats.length - 1].content}
+                                    {isTyping ? latestReply : chat.content}
                                 </ReactMarkdown>
-                            </div>
-                        ) : (
-                            <div className="gptDiv" key="typing">
-                                <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{latestReply}</ReactMarkdown>
-                            </div>
-                        )}
-                    </>
-                )}
+                            )}
+                        </div>
+                    );
+                })}
 
                 <div ref={bottomRef} />
             </div>
