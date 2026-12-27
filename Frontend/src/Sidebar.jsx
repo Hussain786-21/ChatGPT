@@ -22,6 +22,7 @@ function Sidebar({ isOpen, onClose, user, onLogout }) {
     const getAllThreads = useCallback(async () => {
         try {
             const token = localStorage.getItem("token");
+            if (!token) return;
             const response = await fetch(safeApiUrl("/thread"), {
                 headers: { "Authorization": `Bearer ${token}` }
             });
