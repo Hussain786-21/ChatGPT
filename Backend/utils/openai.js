@@ -40,9 +40,7 @@ const getOpenAIAPIResponse = async (messages) => {
         content: buildContent(msg)
     }));
 
-    // Use gpt-4o for vision, gpt-4o-mini for text-only
-    const hasImages = messages.some(m => m.images?.length > 0);
-    const model = hasImages ? "gpt-4o" : "gpt-4o-mini";
+    const model = "gpt-4o";
 
     const options = {
         method: "POST",
