@@ -17,6 +17,11 @@ const safeApiUrl = (path) => {
 };
 
 function Sidebar({ isOpen, onClose, user, onLogout }) {
+    const handleUnauthorized = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        onLogout();
+    };
     const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
 
     const getAllThreads = useCallback(async () => {
@@ -27,6 +32,7 @@ function Sidebar({ isOpen, onClose, user, onLogout }) {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             const res = await response.json();
+            if (response.status === 401) return handleUnauthorized();
             if (!Array.isArray(res)) return;
             const filteredData = res.map(thread => ({threadId: thread.threadId, title: thread.title}));
             setAllThreads(filteredData);
