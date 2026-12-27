@@ -46,6 +46,7 @@ function Signup({ onLogin, switchToLogin }) {
                         <i className="fa-solid fa-user auth-field-icon"></i>
                         <input
                             type="text"
+                            name="name"
                             placeholder="Full Name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
@@ -56,6 +57,7 @@ function Signup({ onLogin, switchToLogin }) {
                         <i className="fa-solid fa-envelope auth-field-icon"></i>
                         <input
                             type="email"
+                            name="email"
                             placeholder="Email address"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
@@ -66,6 +68,7 @@ function Signup({ onLogin, switchToLogin }) {
                         <i className="fa-solid fa-lock auth-field-icon"></i>
                         <input
                             type="password"
+                            name="password"
                             placeholder="Password (min 6 characters)"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
