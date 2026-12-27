@@ -40,7 +40,7 @@ const getOpenAIAPIResponse = async (messages) => {
         content: buildContent(msg)
     }));
 
-    const model = "gpt-4o";
+    const model = "gpt-4.1-mini";
 
     const options = {
         method: "POST",
